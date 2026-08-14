@@ -1,3 +1,10 @@
+## [1.0.27](https://github.com/KhanhTQ-Organization/com.ktgame.ads.core/compare/v1.0.26...v1.0.27) (2026-08-14)
+
+
+### Bug Fixes
+
+* update coregame ([8c48c97](https://github.com/KhanhTQ-Organization/com.ktgame.ads.core/commit/8c48c974b829aa491ff67df8dfbc51eb0cb41171))
+
 ## [1.0.26](https://github.com/KhanhTQ-Organization/com.ktgame.ads.core/compare/v1.0.25...v1.0.26) (2026-07-14)
 
 

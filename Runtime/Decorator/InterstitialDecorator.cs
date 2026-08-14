@@ -77,5 +77,18 @@ namespace com.ktgame.ads.core
 		{
 			Adapter.Show(adPlacement);
 		}
+
+        public virtual void Dispose()
+        {
+			Adapter.OnLoadFailed -= LoadFailedHandler;
+			Adapter.OnShowFailed -= ShowFailedHandler;
+			Adapter.OnShowSucceeded -= ShowSucceededHandler;
+			Adapter.OnClicked -= ClickHandler;
+			Adapter.OnImpressionSuccess -= ImpressionSuccessHandler;
+			Adapter.OnLoadSucceeded -= LoadSucceededHandler;
+			Adapter.OnClosed -= ClosedHandler;
+			Adapter.OnPaid -= AdRevenuePaidHandler;
+            Adapter?.Dispose();
+        }
 	}
 }

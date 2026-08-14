@@ -14,7 +14,7 @@ namespace com.ktgame.ads.core
         public event Action OnVideoClosed;
         public event Action<AdPlacement> OnRewarded;
         public event Action<ImpressionData> OnImpressionSuccess;
-        public event Action<ImpressionData> OnPain;
+        public event Action<ImpressionData> OnPaid;
         public bool IsReady => Adapter.IsReady;
 
         protected RewardVideoDecorator(IRewardVideoAdapter adapter)
@@ -28,12 +28,12 @@ namespace com.ktgame.ads.core
             Adapter.OnLoadSucceeded += LoadSucceededHandler;
             Adapter.OnVideoClicked += VideoClickHandler;
             Adapter.OnImpressionSuccess += ImpressionSuccessHandler;
-            Adapter.OnPain += PainHandler;
+            Adapter.OnPaid += PaidHandler;
         }
 
-        protected virtual void PainHandler(ImpressionData impressionData)
+        protected virtual void PaidHandler(ImpressionData impressionData)
         {
-            OnPain?.Invoke(impressionData);
+            OnPaid?.Invoke(impressionData);
         }
 
         protected virtual void ImpressionSuccessHandler(ImpressionData impressionData)
@@ -85,5 +85,19 @@ namespace com.ktgame.ads.core
         {
             Adapter.Show(adPlacement);
         }
-    }
+    
+        public virtual void Dispose()
+        {
+			Adapter.OnShowFailed -= ShowFailedHandler;
+			Adapter.OnVideoOpened -= VideoOpenedHandler;
+			Adapter.OnVideoClosed -= VideoClosedHandler;
+			Adapter.OnRewarded -= RewardHandler;
+			Adapter.OnLoadFailed -= LoadFailedHandler;
+			Adapter.OnLoadSucceeded -= LoadSucceededHandler;
+			Adapter.OnVideoClicked -= VideoClickHandler;
+			Adapter.OnImpressionSuccess -= ImpressionSuccessHandler;
+			Adapter.OnPaid -= PaidHandler;
+            Adapter?.Dispose();
+        }
+}
 }

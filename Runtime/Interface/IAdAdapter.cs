@@ -2,7 +2,7 @@ using System;
 
 namespace com.ktgame.ads.core
 {
-	public interface IAdAdapter
+	public interface IAdAdapter : IDisposable
 	{
 		IBannerAdapter Banner { get; }
 		IInterstitialAdapter Interstitial { get; }

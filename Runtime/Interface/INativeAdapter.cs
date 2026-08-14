@@ -6,7 +6,7 @@ using GoogleMobileAds.Api;
 
 namespace com.ktgame.ads.core
 {
-	public interface INativeAdapter
+	public interface INativeAdapter : IDisposable
 	{
 		AdFormat AdFormat { get; }
 		
@@ -24,6 +24,5 @@ namespace com.ktgame.ads.core
 		void Load();
 		void Show();
 		void Hide();
-		void Destroy();
 	}
 }

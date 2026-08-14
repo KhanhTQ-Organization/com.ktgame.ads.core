@@ -25,7 +25,16 @@
 		{
 			base.LoadSucceededHandler(placement);
 			RequestStrategy.MarkSuccess();
-			RequestStrategy.OnRequest -= RequestHandler;
+		}
+
+		public override void Dispose()
+		{
+			if (RequestStrategy != null)
+			{
+				RequestStrategy.OnRequest -= RequestHandler;
+				RequestStrategy.Dispose();
+			}
+			base.Dispose();
 		}
 	}
 }

@@ -1,4 +1,4 @@
-﻿namespace com.ktgame.ads.core.extensions
+namespace com.ktgame.ads.core.extensions
 {
 	public class AutoRequestAppOpen : AppOpenDecorator
 	{
@@ -32,6 +32,16 @@
 		{
 			base.ClosedHandler();
 			Load();
+		}
+
+		public override void Dispose()
+		{
+			if (RequestStrategy != null)
+			{
+				RequestStrategy.OnRequest -= Load;
+				RequestStrategy.Dispose();
+			}
+			base.Dispose();
 		}
 	}
 }

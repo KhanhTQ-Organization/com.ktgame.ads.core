@@ -18,7 +18,7 @@ namespace com.ktgame.ads.core
         public event Action OnVideoClosed;
         public event Action<AdPlacement> OnRewarded;
         public event Action<ImpressionData> OnImpressionSuccess;
-        public event Action<ImpressionData> OnPain;
+        public event Action<ImpressionData> OnPaid;
         public bool IsReady => true;
         
         public void Load()
@@ -30,5 +30,9 @@ namespace com.ktgame.ads.core
         {
             OnRewarded?.Invoke(adPlacement);
         }
-    }
+    
+        public void Dispose()
+        {
+        }
+}
 }

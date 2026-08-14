@@ -57,5 +57,11 @@ namespace com.ktgame.ads.core.extensions
 			_cooldown = false;
 			OnRequest?.Invoke();
 		}
+
+		public void Dispose()
+		{
+			Cancel();
+			_cancelSource?.Dispose();
+		}
 	}
 }

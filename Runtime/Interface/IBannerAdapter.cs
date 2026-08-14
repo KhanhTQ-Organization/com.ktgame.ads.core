@@ -2,8 +2,8 @@ using System;
 
 namespace com.ktgame.ads.core
 {
-    public interface IBannerAdapter
-    {
+    public interface IBannerAdapter : IDisposable
+	{
         event Action<AdError> OnLoadFailed;
         event Action<AdPlacement> OnLoadSucceeded;
         event Action<ImpressionData> OnImpressionSuccess;
@@ -11,6 +11,5 @@ namespace com.ktgame.ads.core
         void Load();
         void Show();
         void Hide();
-        void Destroy();
     }
 }

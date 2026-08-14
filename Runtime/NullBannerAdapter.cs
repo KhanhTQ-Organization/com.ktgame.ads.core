@@ -25,9 +25,9 @@ namespace com.ktgame.ads.core
         public void Hide()
         {
         }
-
-        public void Destroy()
+    
+        public void Dispose()
         {
         }
-    }
+}
 }

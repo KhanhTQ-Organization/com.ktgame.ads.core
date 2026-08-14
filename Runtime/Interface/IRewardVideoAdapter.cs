@@ -2,8 +2,8 @@ using System;
 
 namespace com.ktgame.ads.core
 {
-    public interface IRewardVideoAdapter
-    {
+    public interface IRewardVideoAdapter : IDisposable
+	{
         event Action<AdError> OnLoadFailed;
         event Action OnLoadSucceeded;
         event Action<AdError> OnShowFailed;
@@ -12,7 +12,7 @@ namespace com.ktgame.ads.core
         event Action OnVideoClosed;
         event Action<AdPlacement> OnRewarded;
         event Action<ImpressionData> OnImpressionSuccess;
-		event Action<ImpressionData> OnPain;
+        event Action<ImpressionData> OnPaid;
         bool IsReady { get; }
         
         void Load();

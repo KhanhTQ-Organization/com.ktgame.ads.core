@@ -78,10 +78,16 @@ namespace com.ktgame.ads.core
         {
             Adapter.Hide();
         }
-        
-        public void Destroy()
+    
+        public virtual void Dispose()
         {
-            Adapter.Destroy();
+			Adapter.OnLoadFailed -= LoadFailedHandler;
+			Adapter.OnClicked -= ClickHandler;
+			Adapter.OnLoadSucceeded -= LoadSucceededHandler;
+			Adapter.OnClosed -= ClosedHandler;
+			Adapter.OnImpressionSuccess -= ImpressionSuccessHandler;
+			Adapter.OnPaid -= PaidHandler;
+            Adapter?.Dispose();
         }
-    }
+}
 }

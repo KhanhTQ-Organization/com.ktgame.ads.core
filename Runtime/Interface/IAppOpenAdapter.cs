@@ -2,8 +2,8 @@ using System;
 
 namespace com.ktgame.ads.core
 {
-    public interface IAppOpenAdapter
-    {
+    public interface IAppOpenAdapter : IDisposable
+	{
         event Action<AdError> OnLoadFailed;
         event Action OnLoadSucceeded;
         event Action<AdError> OnShowFailed;

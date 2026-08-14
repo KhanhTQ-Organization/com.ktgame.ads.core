@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace com.ktgame.ads.core
 {
-	public interface IMRecAdapter
+	public interface IMRecAdapter : IDisposable
 	{
 		event Action<AdPlacement> OnLoadSucceeded;
 		event Action<AdError> OnLoadFailed;
@@ -15,6 +15,5 @@ namespace com.ktgame.ads.core
 		void Hide();
 		void UpdateMRecPosition(MRecPosition position);
 		void UpdateMRecPosition(Vector2 position);
-		void Destroy();
 	}
 }

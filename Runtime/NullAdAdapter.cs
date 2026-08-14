@@ -84,5 +84,6 @@ namespace com.ktgame.ads.core
 		{
 			InterstitialImage = interstitialImage;
 		}
+		public void Dispose() { }
 	}
 }

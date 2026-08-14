@@ -2,7 +2,7 @@
 
 namespace com.ktgame.ads.core.extensions
 {
-	public interface IRequestStrategy
+	public interface IRequestStrategy : IDisposable
 	{
 		event Action OnRequest;
 		void Request();

@@ -39,5 +39,15 @@
 			base.ClosedHandler();
 			Load();
 		}
+
+		public override void Dispose()
+		{
+			if (RequestStrategy != null)
+			{
+				RequestStrategy.OnRequest -= RequestHandler;
+				RequestStrategy.Dispose();
+			}
+			base.Dispose();
+		}
 	}
 }

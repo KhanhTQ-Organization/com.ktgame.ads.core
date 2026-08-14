@@ -65,9 +65,13 @@ namespace com.ktgame.ads.core
 			Adapter.UpdateMRecPosition(position);
 		}
 
-		public void Destroy()
-		{
-			Adapter.Destroy();
-		}
+        public virtual void Dispose()
+        {
+			Adapter.OnLoadFailed -= LoadFailedHandler;
+			Adapter.OnClicked -= ClickHandler;
+			Adapter.OnImpressionSuccess -= ImpressionSuccessHandler;
+			Adapter.OnLoadSucceeded -= LoadSucceededHandler;
+            Adapter?.Dispose();
+        }
 	}
 }

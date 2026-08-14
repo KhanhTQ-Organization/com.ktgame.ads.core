@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Cysharp.Threading.Tasks;
 
 namespace com.ktgame.ads.core.extensions
@@ -70,9 +70,11 @@ namespace com.ktgame.ads.core.extensions
             _hasAd = false;
         }
 
-        public void Dispose()
+        public override void Dispose()
         {
             _requestStrategy.OnRequest -= OnRequestTriggered;
+            _requestStrategy.Dispose();
+            base.Dispose();
         }
     }
 }

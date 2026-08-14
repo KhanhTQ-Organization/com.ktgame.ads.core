@@ -30,5 +30,9 @@ namespace com.ktgame.ads.core
         {
             OnClosed?.Invoke();
         }
-    }
+    
+        public void Dispose()
+        {
+        }
+}
 }

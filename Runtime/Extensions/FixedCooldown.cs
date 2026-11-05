@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 
@@ -7,17 +7,17 @@ namespace com.ktgame.ads.core.extensions
 	public class FixedCooldown : IRequestStrategy
 	{
 		public event Action OnRequest;
-        
+
 		private bool _cooldown;
 		private float _interval;
-		private readonly CancellationTokenSource _cancelSource;
+		private CancellationTokenSource _cancelSource;
 
 		public FixedCooldown(float interval)
 		{
 			_interval = interval;
 			_cancelSource = new CancellationTokenSource();
 		}
-        
+
 		public void SetInterval(float interval)
 		{
 			_interval = interval;
@@ -31,7 +31,7 @@ namespace com.ktgame.ads.core.extensions
 			}
 
 			_cooldown = true;
-			UniTask.Delay((int)(_interval * 1000), DelayType.DeltaTime, PlayerLoopTiming.Update, _cancelSource.Token).ContinueWith(OnNextRequest);
+			WaitAndRequestAsync(TimeSpan.FromSeconds(Math.Max(1f, _interval)), _cancelSource.Token).Forget();
 		}
 
 		public void MarkSuccess()
@@ -41,18 +41,27 @@ namespace com.ktgame.ads.core.extensions
 		public void Cancel()
 		{
 			_cancelSource.Cancel();
+			_cancelSource.Dispose();
+			_cancelSource = new CancellationTokenSource();
+			_cooldown = false;
 		}
 
-		private void OnNextRequest()
+		private async UniTaskVoid WaitAndRequestAsync(TimeSpan delay, CancellationToken token)
 		{
+			var canceled = await UniTask.Delay(delay, DelayType.Realtime, PlayerLoopTiming.Update, token).SuppressCancellationThrow();
+			if (canceled)
+			{
+				return;
+			}
+
 			_cooldown = false;
 			OnRequest?.Invoke();
 		}
 
 		public void Dispose()
 		{
-			Cancel();
-			_cancelSource?.Dispose();
+			_cancelSource.Cancel();
+			_cancelSource.Dispose();
 		}
 	}
 }

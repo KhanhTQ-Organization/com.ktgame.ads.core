@@ -23,6 +23,9 @@ namespace com.ktgame.ads.core
 			AppOpen = NullAppOpenAdapter.Instance;
 			MRec = NullMRecAdapter.Instance;
 			Native = NullNativeAdapter.Instance;
+			AppOpenResume = NullAppOpenAdapter.Instance;
+			NativeInter = NullNativeInterAdapter.Instance;
+			NativeCollapsible = NullNativeAdapter.Instance;
 		}
 
 		public void Initialize(Action<bool> onComplete)

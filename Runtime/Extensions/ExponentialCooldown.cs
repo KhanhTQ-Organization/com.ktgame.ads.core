@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 
@@ -12,7 +12,7 @@ namespace com.ktgame.ads.core.extensions
 		private int _maxRetryAttempt;
 		private int _baseValue;
 		private int _retryAttempt;
-		private readonly CancellationTokenSource _cancelSource;
+		private CancellationTokenSource _cancelSource;
 
 		public ExponentialCooldown(int maxRetryAttempt, int baseValue)
 		{
@@ -31,15 +31,26 @@ namespace com.ktgame.ads.core.extensions
 			_maxRetryAttempt = maxRetryAttempt;
 		}
 
+		public double NextDelaySeconds
+		{
+			get
+			{
+				var exponent = Math.Min(Math.Max(1, _maxRetryAttempt), _retryAttempt + 1);
+				return Math.Max(1, _baseValue) * Math.Pow(2, exponent);
+			}
+		}
+
 		public void Request()
 		{
-			if (_cooldown) return;
+			if (_cooldown)
+			{
+				return;
+			}
 
+			var delay = TimeSpan.FromSeconds(NextDelaySeconds);
 			_cooldown = true;
 			_retryAttempt++;
-			var retryDelay = (int)Math.Pow(_baseValue, Math.Min(_maxRetryAttempt, _retryAttempt)) * 1000;
-			UniTask.Delay(retryDelay, DelayType.DeltaTime, PlayerLoopTiming.Update, _cancelSource.Token)
-				.ContinueWith(OnNextRequest);
+			WaitAndRequestAsync(delay, _cancelSource.Token).Forget();
 		}
 
 		public void MarkSuccess()
@@ -50,18 +61,27 @@ namespace com.ktgame.ads.core.extensions
 		public void Cancel()
 		{
 			_cancelSource.Cancel();
+			_cancelSource.Dispose();
+			_cancelSource = new CancellationTokenSource();
+			_cooldown = false;
 		}
 
-		private void OnNextRequest()
+		private async UniTaskVoid WaitAndRequestAsync(TimeSpan delay, CancellationToken token)
 		{
+			var canceled = await UniTask.Delay(delay, DelayType.Realtime, PlayerLoopTiming.Update, token).SuppressCancellationThrow();
+			if (canceled)
+			{
+				return;
+			}
+
 			_cooldown = false;
 			OnRequest?.Invoke();
 		}
 
 		public void Dispose()
 		{
-			Cancel();
-			_cancelSource?.Dispose();
+			_cancelSource.Cancel();
+			_cancelSource.Dispose();
 		}
 	}
 }

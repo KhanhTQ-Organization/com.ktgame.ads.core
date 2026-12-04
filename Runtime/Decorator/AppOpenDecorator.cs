@@ -74,7 +74,7 @@ namespace com.ktgame.ads.core
            Adapter.Load();
         }
 
-        public void Show()
+        public virtual void Show()
         {
            Adapter.Show();
         }

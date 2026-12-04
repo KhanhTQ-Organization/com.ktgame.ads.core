@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace com.ktgame.ads.core
 {
-	public class MRecDecorator : IMRecAdapter
+	public class MRecDecorator : IMRecAdapter, IAdRefreshControl
 	{
 		protected IMRecAdapter Adapter { private set; get; }
 		public event Action<AdError> OnLoadFailed;
@@ -45,12 +45,19 @@ namespace com.ktgame.ads.core
 		{
 			Adapter.Load();
 		}
-		public void Show()
+		public void SetAutoRefresh(bool enabled) => (Adapter as IAdRefreshControl)?.SetAutoRefresh(enabled);
+        public void Refresh()
+        {
+            if (Adapter is IAdRefreshControl control) control.Refresh();
+            else Adapter.Load();
+        }
+
+        public virtual void Show()
 		{
 			Adapter.Show();
 		}
 
-		public void Hide()
+		public virtual void Hide()
 		{
 			Adapter.Hide();
 		}

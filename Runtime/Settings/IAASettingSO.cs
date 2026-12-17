@@ -17,10 +17,10 @@ namespace com.ktgame.core
 		public IaaGmaUnitID GmaAndroid;
 		public IaaGmaUnitID GmaIos;
 
-		[ReadOnly] public bool UseLocalConfig;
-		[ReadOnly] public bool IsDebugMode;
-		[ReadOnly] public bool IsDebugLog;
-		[ReadOnly] public int MaxNativeAdsPreload;
+		public bool UseLocalConfig;
+		public bool IsDebugMode;
+		public bool IsDebugLog;
+		public int MaxNativeAdsPreload;
 
 		[ReadOnly,EnumPaging] public IAAMediationFlag MainMediation;
 		[ReadOnly,EnumPaging] public IAAMediationFlag BackfillMediation;

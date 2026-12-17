@@ -10,12 +10,12 @@ namespace com.ktgame.core
 	{
 		public override string PackageName => GetType().Namespace;
 
-		[ReadOnly] public IaaUnitID MaxAndroid;
-		[ReadOnly] public IaaUnitID MaxIos;
-		[ReadOnly] public IaaUnitID IronAndroid;
-		[ReadOnly] public IaaUnitID IronIos;
-		[ReadOnly] public IaaGmaUnitID GmaAndroid;
-		[ReadOnly] public IaaGmaUnitID GmaIos;
+		public IaaUnitID MaxAndroid;
+		public IaaUnitID MaxIos;
+		public IaaUnitID IronAndroid;
+		public IaaUnitID IronIos;
+		public IaaGmaUnitID GmaAndroid;
+		public IaaGmaUnitID GmaIos;
 
 		[ReadOnly] public bool UseLocalConfig;
 		[ReadOnly] public bool IsDebugMode;

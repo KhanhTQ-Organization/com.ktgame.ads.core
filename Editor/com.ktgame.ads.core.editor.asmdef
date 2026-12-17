@@ -1,0 +1,24 @@
+{
+    "name": "com.ktgame.ads.core.editor",
+    "rootNamespace": "com.ktgame.ads.core.editor",
+    "references": [
+        "GUID:9143ca71e461785429d9c02898cbb7ef"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.ktgame.core",
+            "expression": "",
+            "define": "KTGAME_CORE"
+        }
+    ],
+    "noEngineReferences": false
+}

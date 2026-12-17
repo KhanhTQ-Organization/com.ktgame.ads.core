@@ -35,6 +35,17 @@ namespace com.ktgame.services.ads
 		public IUserTypeSource UserType;
 		public IAdPublisherExtension Extension;
 		public float StartDelaySeconds = 1f;
+		public float AdapterInitTimeoutSeconds = 30f;
+		public IAdsRemovedProvider AdsRemoved;
+		public IAdBlocker Blocker;
+		public IAdPauseHandler Pause;
+		public string AllAdsKey = "all_ad_on_off";
+		public float ShowTimeoutSeconds = 10f;
+		public float FullscreenTimeoutSeconds = 180f;
+		public float LateRewardSeconds = 1f;
+		public bool GrantRewardOnClose;
+		public float SplashTimeoutSeconds = 10f;
+		public IAdScheduler Scheduler;
 #if COLLAPSIBLE
 		public Action MRecCollapsibleInitialize;
 		public Action<string> NativeInterstitialUnit;
@@ -42,7 +53,7 @@ namespace com.ktgame.services.ads
 #endif
 	}
 	
-	public sealed class AdsRuntime : MonoBehaviour
+	public sealed class AdsRuntime : MonoBehaviour, IAdFlowHost
 	{
 		private const string LogTag = "[AdsRuntime]";
 
@@ -51,6 +62,8 @@ namespace com.ktgame.services.ads
 		public IAdAdapter AdBackFill { private set; get; }
 		public IAdPublisherExtension PublisherExtension { private set; get; } = DefaultAdPublisherExtension.Instance;
 		public AdsContext Context { get; private set; }
+		public IAdFlow Flow { get; private set; }
+		IPublisherAdRules IAdFlowHost.Rules => (PublisherExtension as IPublisherAdRulesProvider)?.Rules;
 		public bool AdsStarted => _adsStarted;
 
 		private static IAdPublisherExtension _activeExtension;
@@ -75,6 +88,7 @@ namespace com.ktgame.services.ads
 			_activeExtension = PublisherExtension;
 			PublisherExtension.OnInitializing(Context);
 			RevenueAdSetting.SetActive(PublisherExtension.GetRevenueSetting());
+			Flow = new AdFlow(this, _options);
 
 			_settings = AdServiceSettings.Instance;
 			_iaaSettingSo = IAASettingSO.Instance;
@@ -486,7 +500,10 @@ namespace com.ktgame.services.ads
 						Debug.LogException(e);
 						result.TrySetResult(false);
 					}
-					bool initialized = await result.Task.AttachExternalCancellation(cancellation);
+					var initTimeout = TimeSpan.FromSeconds(Mathf.Max(1f, _options.AdapterInitTimeoutSeconds));
+					var (initTimedOut, initialized) = await result.Task.AttachExternalCancellation(cancellation)
+						.TimeoutWithoutException(initTimeout, DelayType.Realtime);
+					if (initTimedOut) Debug.LogWarning($"{LogTag} {adapter.GetType().Name} init timed out after {initTimeout.TotalSeconds}s, retrying.");
 					await UniTask.SwitchToMainThread(cancellation);
 					if (adapter != Ad && adapter != AdBackFill) return;
 					if (initialized && CanRequestAds)

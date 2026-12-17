@@ -8,6 +8,8 @@ namespace com.ktgame.services.ads
 		bool CanShowInterstitial(bool organic, bool ready, bool removedAds, AdPlacement placement);
 		bool CanShowRewarded(bool ready, AdPlacement placement);
 		bool CanShowAppOpen(bool organic, bool ready, bool removedAds);
+		bool InterstitialEnabled { get; }
+		bool AppOpenAllowedAt(bool resume);
 		bool PauseBannerRefresh { get; set; }
 		bool PauseMRecRefresh { get; set; }
 	}

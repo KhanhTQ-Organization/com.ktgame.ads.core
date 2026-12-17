@@ -78,6 +78,8 @@ namespace com.ktgame.services.ads.publisher
 
 		public void Begin(object owner) => fullscreenOwner = owner;
 
+		internal void ForceRelease() => fullscreenOwner = null;
+
 		public bool Release(object owner)
 		{
 			if (!ReferenceEquals(fullscreenOwner, owner)) return false;

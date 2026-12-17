@@ -3,7 +3,10 @@
     "rootNamespace": "com.ktgame.ads.core",
     "references": [
         "GUID:f51ebe6a0ceec4240a699833d6309b23",
-        "GUID:cbb42e4cfd9484f52972c8f05e1c3252"
+        "GUID:cbb42e4cfd9484f52972c8f05e1c3252",
+        "GUID:a4cfc1a18fa3a469b96d885db522f42e",
+        "GUID:7d8924c6e6beb44e18f19e8c0b5068cd",
+        "GUID:2a37df438292d4903b4e5159c5de3bf9"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

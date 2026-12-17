@@ -1,0 +1,3 @@
+<linker>
+    <assembly fullname="com.ktgame.ads.core" preserve="all"/>
+</linker>

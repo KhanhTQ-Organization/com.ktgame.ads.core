@@ -42,6 +42,7 @@ namespace com.ktgame.services.ads
 		void HideMRec();
 
 		UniTask ShowAppOpenOnSplashAsync();
+		void EnableAppOpenOnResume();
 	}
 
 	public interface IAdsRemovedProvider

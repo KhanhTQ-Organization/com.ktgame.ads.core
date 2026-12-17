@@ -261,6 +261,8 @@ namespace com.ktgame.services.ads
 			return flow != null ? flow.SplashAsync() : UniTask.CompletedTask;
 		}
 
+		public void EnableAppOpenOnResume() => EnsureAppOpenFlow()?.MarkSplashChecked();
+
 		internal bool AppOpenPresentationAllowed =>
 			_host.AdsStarted && _host.CanRequestAds && !_host.IsConsentBusy && !Blocked(AdKind.AppOpen) && !AdsRemoved &&
 			_current == null && (Session == null || (Session.ResumeAllowed && !Session.FullscreenBusy));

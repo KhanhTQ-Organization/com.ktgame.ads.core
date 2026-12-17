@@ -63,6 +63,7 @@ namespace com.ktgame.services.ads
 		public IAdPublisherExtension PublisherExtension { private set; get; } = DefaultAdPublisherExtension.Instance;
 		public AdsContext Context { get; private set; }
 		public IAdFlow Flow { get; private set; }
+		public AdsOptions Options => _options;
 		IPublisherAdRules IAdFlowHost.Rules => (PublisherExtension as IPublisherAdRulesProvider)?.Rules;
 		public bool AdsStarted => _adsStarted;
 

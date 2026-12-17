@@ -30,6 +30,8 @@ namespace com.ktgame.services.ads
 			await done.Task;
 		}
 
+		internal void MarkSplashChecked() => _splashChecked = true;
+
 		internal void SuppressPendingResume()
 		{
 			_resumePending = false;

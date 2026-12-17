@@ -1,3 +1,23 @@
+# [2.0.0](https://github.com/KhanhTQ-Organization/com.ktgame.ads.core/compare/v1.0.29...v2.0.0) (2026-12-17)
+
+
+### Bug Fixes
+
+* let hosts enable app open on resume without splash ad ([1fcf862](https://github.com/KhanhTQ-Organization/com.ktgame.ads.core/commit/1fcf86214f7729b6ab2691d686b4b7dd5494a57d))
+
+
+* feat!: add AdsRuntime and merge publisher layer into core ([643a942](https://github.com/KhanhTQ-Organization/com.ktgame.ads.core/commit/643a9423455a297e946bcd7fdbd076badf9a8526))
+
+
+### Features
+
+* move ad adapters, consent, revenue trackers and settings into core  - Move MAX/AdMob adapters, UMP/ATT consent, revenue trackers, UnityMainThreadDispatcher from services.ads - Move IAASettingSO, AdServiceSettings, RevenueAdSetting and Revenue*Data (GUIDs kept) - Add AdsSettingsAsset<T> to replace ServiceSettingsSingleton - Add OdinAttributeShims so settings compile without Odin - Move IAAFormatType, IAAMediationFlag, AnalyticsProvider enums from com.ktgame.core - Add link.xml preserving the assembly ([6f795ea](https://github.com/KhanhTQ-Organization/com.ktgame.ads.core/commit/6f795eab40a74697f2860c249655b72e95e5740f))
+
+
+### BREAKING CHANGES
+
+* IAdPublisherExtension no longer extends IService; OnAdServiceInitializing(IArchitecture, IAdService) is replaced by OnInitializing(AdsContext). Extensions register with [assembly: AdPublisher(typeof(...))] instead of [Service].
+
 ## [1.0.29](https://github.com/KhanhTQ-Organization/com.ktgame.ads.core/compare/v1.0.28...v1.0.29) (2026-12-04)
 
 

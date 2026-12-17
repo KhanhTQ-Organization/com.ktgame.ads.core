@@ -11,5 +11,9 @@
   },
   "publishConfig": {
     "registry": "http://3.25.115.5:4873"
+  },
+  "dependencies": {
+    "com.ktgame.unitask": "1.0.4",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
   }
 }

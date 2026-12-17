@@ -1,3 +1,10 @@
+## [2.0.1](https://github.com/KhanhTQ-Organization/com.ktgame.ads.core/compare/v2.0.0...v2.0.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* update setting menu ([ad61b2d](https://github.com/KhanhTQ-Organization/com.ktgame.ads.core/commit/ad61b2dbaf453d0a535861f32bab45c9c190afd2))
+
 # [2.0.0](https://github.com/KhanhTQ-Organization/com.ktgame.ads.core/compare/v1.0.29...v2.0.0) (2026-12-17)
 
 
